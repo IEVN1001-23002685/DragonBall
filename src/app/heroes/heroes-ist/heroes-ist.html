@@ -1,0 +1,83 @@
+<div class="min-h-screen px-4 py-8 bg-slate-950 text-slate-100">
+    <div
+        class="max-w-6xl mx-auto overflow-hidden border shadow-xl rounded-2xl border-slate-800 bg-slate-900/80 shadow-black/20">
+        <div class="px-6 py-6 border-b border-slate-800 bg-slate-900">
+            <h2 class="text-4xl font-black leading-none tracking-tight text-white sm:text-5xl">
+                Dragon <span class="text-orange-500">Ball</span>
+            </h2>
+            <p class="mt-2 text-base text-slate-400">Descubre a tus personajes favoritos.</p>
+        </div>
+
+        <div class="p-6">
+            <div class="mb-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_auto]">
+                <label class="block">
+                    <span class="block mb-2 text-xs font-semibold tracking-wider uppercase text-slate-400">Buscar</span>
+                    <input [(ngModel)]="listFilter" type="text"
+                        class="w-full rounded-xl border border-slate-700 bg-slate-950/70 px-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-500 outline-none transition focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30"
+                        placeholder="Ingresa nombre del héroe">
+                </label>
+
+                <label class="block">
+                    <span class="block mb-2 text-xs font-semibold tracking-wider uppercase text-slate-400">Raza</span>
+                    <select [(ngModel)]="raceFilter"
+                        class="w-full rounded-xl border border-slate-700 bg-slate-950/70 px-4 py-2.5 text-sm text-slate-100 outline-none transition focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30">
+                        <option value="">Todas las razas</option>
+                        <option *ngFor="let race of races" [value]="race">{{ race }}</option>
+                    </select>
+                </label>
+
+                <label class="block">
+                    <span class="block mb-2 text-xs font-semibold tracking-wider uppercase text-slate-400">Género</span>
+                    <select [(ngModel)]="genderFilter"
+                        class="w-full rounded-xl border border-slate-700 bg-slate-950/70 px-4 py-2.5 text-sm text-slate-100 outline-none transition focus:border-orange-500 focus:ring-2 focus:ring-orange-500/30">
+                        <option value="">Todos los géneros</option>
+                        <option *ngFor="let gender of genders" [value]="gender">{{ gender }}</option>
+                    </select>
+                </label>
+
+                <div class="flex items-end">
+                    <button type="button" (click)="clearFilters()"
+                        class="w-full rounded-xl border border-orange-500/60 px-4 py-2.5 text-sm font-semibold text-orange-400 transition hover:bg-orange-500 hover:text-slate-950">
+                        Limpiar filtros
+                    </button>
+                </div>
+            </div>
+
+            <div class="overflow-x-auto border rounded-xl border-slate-800">
+                <table *ngIf="heroes.length > 0" class="min-w-full text-sm text-left divide-y divide-slate-800">
+                    <thead class="bg-slate-950/80 text-slate-300">
+                        <tr>
+                            <th class="px-4 py-3 font-semibold">
+                                <button (click)="showImage()"
+                                    class="px-3 py-2 text-xs font-semibold transition bg-orange-500 rounded-lg text-slate-950 hover:bg-amber-400">
+                                    {{ muestraImage ? 'Ocultar' : 'Mostrar' }} imagen
+                                </button>
+                            </th>
+                            <th class="px-4 py-3 font-semibold">Nombre</th>
+                            <th class="hidden px-4 py-3 font-semibold md:table-cell">Descripción</th>
+                            <th class="px-4 py-3 font-semibold">Raza</th>
+                            <th class="px-4 py-3 font-semibold">Ki</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800 bg-slate-900/40">
+                        <tr *ngFor="let heroe of filteredHeroes" class="transition hover:bg-slate-800/60">
+                            <td class="px-2 py-4 sm:px-4">
+                                <img *ngIf="muestraImage" [src]="heroe.image" [alt]="heroe.name"
+                                    class="mx-auto block h-36 w-36 rounded-xl bg-slate-950/80 object-contain p-2 sm:h-28 sm:w-28 md:h-[120px] md:w-[120px]">
+                            </td>
+                            <td class="px-4 py-3 font-medium text-white">{{ heroe.name }}</td>
+                            <td class="hidden px-4 py-3 text-slate-300 md:table-cell">{{ heroe.description }}</td>
+                            <td class="px-4 py-3">
+                                <span
+                                    class="inline-flex rounded-full bg-orange-500/15 px-2.5 py-1 text-xs font-medium text-orange-300">
+                                    {{ heroe.race }}
+                                </span>
+                            </td>
+                            <td class="px-4 py-3 text-slate-200">{{ heroe.ki }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
